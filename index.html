@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Bahasa Inggris is Fun - Multimedia</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 30px 20px;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(to bottom, #81d4fa 0%, #e1f5fe 65%, #8bc34a 65%, #558b2f 100%);
+        }
+
+        /* --- ELEMEN BACKGROUND PEMANDANGAN BERGERAK --- */
+        .scenery {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .sun {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            font-size: 4.5rem;
+            animation: spinSlow 20s linear infinite;
+        }
+        .cloud {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.85;
+            animation: moveCloud 35s linear infinite;
+        }
+        .cloud-1 { top: 40px; left: -100px; animation-duration: 30s; }
+        .cloud-2 { top: 110px; left: -150px; font-size: 3rem; animation-duration: 45s; animation-delay: 5s; }
+        .flying-animal {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: flyAcross 18s linear infinite;
+        }
+        .bird { top: 140px; left: -50px; }
+        .butterfly-bg { top: 250px; left: -50px; animation-duration: 22s; animation-delay: 3s; }
+        .walking-animal {
+            position: absolute;
+            bottom: 20px;
+            font-size: 3.5rem;
+            animation: walkAcross 25s linear infinite;
+        }
+        .rabbit-bg { bottom: 35px; animation-duration: 20s; }
+        .turtle-bg { bottom: 15px; animation-duration: 40s; animation-delay: 4s; }
+
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes moveCloud { from { left: -150px; } to { left: 110%; } }
+        @keyframes flyAcross {
+            0% { left: -80px; transform: translateY(0px); }
+            25% { transform: translateY(-20px); }
+            50% { transform: translateY(10px); }
+            75% { transform: translateY(-15px); }
+            100% { left: 110%; transform: translateY(0px); }
+        }
+        @keyframes walkAcross {
+            0% { left: -80px; transform: scaleX(-1) translateY(0); }
+            25% { transform: scaleX(-1) translateY(-15px); }
+            50% { transform: scaleX(-1) translateY(0); }
+            75% { transform: scaleX(-1) translateY(-15px); }
+            100% { left: 110%; transform: scaleX(-1) translateY(0); }
+        }
+
+        /* --- KONTEN UTAMA --- */
+        .main-content {
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #ff6f00;
+            font-size: 2.8rem;
+            text-shadow: 3px 3px #fff, -1px -1px #fff;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #004d40;
+            background: rgba(255, 255, 255, 0.85);
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+        }
+
+        /* --- HALAMAN 1: KARTU MENU KATEGORI BESAR --- */
+        .category-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        .category-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px 25px;
+            width: 260px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            border: 4px solid #ffb74d;
+        }
+        .category-card:hover {
+            transform: scale(1.08) translateY(-8px);
+            background-color: #fffde7;
+            border-color: #ff6f00;
+        }
+        .category-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .category-card h2 {
+            margin: 10px 0 5px 0;
+            color: #e65100;
+            font-size: 1.8rem;
+        }
+        .category-card p {
+            margin: 0;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* --- TOMBOL KEMBALI --- */
+        .back-btn {
+            background-color: #ff7043;
+            color: white;
+            border: 3px solid #fff;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .back-btn:hover {
+            background-color: #f4511e;
+            transform: scale(1.05);
+        }
+
+        /* --- KARTU ITEM BELAJAR --- */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 18px;
+            width: 190px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            border: 3px solid #fff;
+            margin-bottom: 15px;
+        }
+        .card:hover {
+            transform: scale(1.12) rotate(2deg);
+            background-color: #fffde7;
+            border-color: #ffca28;
+        }
+        .card img {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-top: 10px;
+            background-color: #f5f5f5;
+        }
+        .card h2 {
+            margin: 5px 0 0 0;
+            color: #333;
+            font-size: 1.4rem;
+        }
+        .card p {
+            margin: 0;
+            color: #757575;
+            font-size: 1rem;
+        }
+        #info-box {
+            margin-top: 25px;
+            font-size: 1.4rem;
+            color: #d81b60;
+            font-weight: bold;
+            background: white;
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid #f48fb1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND PEMANDANGAN -->
+    <div class="scenery">
+        <div class="sun">☀️</div>
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="flying-animal bird">🕊️</div>
+        <div class="flying-animal butterfly-bg">🦋</div>
+        <div class="walking-animal rabbit-bg">🐇</div>
+        <div class="walking-animal turtle-bg">🐢</div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+        <h1>🌟 Belajar Bahasa Inggris Fun! 🌟</h1>
+        <p class="subtitle" id="page-subtitle">Pilih kategori belajar yang kamu suka di bawah ini!</p>
+
+        <!-- HALAMAN 1: MENU UTAMA (HANYA 3 KATEGORI) -->
+        <div id="home-view" class="category-grid">
+            <div class="category-card" onclick="openCategory('animal', 'Hewan (Animals)')">
+                <span class="category-icon">🦁</span>
+                <h2>Animals</h2>
+                <p>Belajar Nama Hewan</p>
+            </div>
+
+            <div class="category-card" onclick="openCategory('fruit', 'Buah-buahan (Fruits)')">
+                <span class="category-icon">🍎</span>
+                <h2>Fruits</h2>
+                <p>Belajar Nama Buah</p>
+            </div>
+
+            <div class="category-card" onclick="openCategory('vegetable', 'Sayuran (Vegetables)')">
+                <span class="category-icon">🥦</span>
+                <h2>Vegetables</h2>
+                <p>Belajar Nama Sayur</p>
+            </div>
+        </div>
+
+        <!-- HALAMAN 2: DAFTAR ITEM SESUAI KATEGORI YANG DIPILIH (TERSEMBUNYI DI AWAL) -->
+        <div id="learning-view" style="display: none;">
+            <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Menu Kategori</button>
+
+            <div class="container">
+                <!-- === KATEGORI: HEWAN (ANIMALS) === -->
+                <div class="card item-card animal" onclick="playAudio('Butterfly', 'Kupu-kupu')">
+                    <h2>Butterfly</h2>
+                    <p>Kupu-kupu</p>
+                    <img src="https://images.pexels.com/photos/326055/pexels-photo-326055.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Butterfly">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('Panda', 'Panda')">
+                    <h2>Panda</h2>
+                    <p>Panda</p>
+                    <img src="https://images.pexels.com/photos/3608263/pexels-photo-3608263.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Panda">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('Tiger', 'Harimau')">
+                    <h2>Tiger</h2>
+                    <p>Harimau</p>
+                    <img src="https://images.pexels.com/photos/145939/pexels-photo-145939.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Tiger">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('Capybara', 'Kapibara')">
+                    <h2>Capybara</h2>
+                    <p>Kapibara</p>
+                    <img src="kapibara.jpg" alt="Capybara">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('bear', 'beruang')">
+                    <h2>bear</h2>
+                    <p>beruang</p>
+                    <img src="beruang.jpg" alt="bear">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('elephant', 'gajah')">
+                    <h2>elephant</h2>
+                    <p>gajah</p>
+                    <img src="gajah.jpg" alt="elephant">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('monkey', 'monyet')">
+                    <h2>monkey</h2>
+                    <p>monyet</p>
+                    <img src="monyet.jpg" alt="monkey">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('Dog', 'Anjing')">
+                    <h2>Dog</h2>
+                    <p>Anjing</p>
+                    <img src="https://images.pexels.com/photos/1805164/pexels-photo-1805164.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Dog">
+                </div>
+                <div class="card item-card animal" onclick="playAudio('Dolphin', 'Lumba-lumba')">
+                    <h2>Dolphin</h2>
+                    <p>Lumba-lumba</p>
+                    <img src="https://images.pexels.com/photos/64219/dolphin-marine-mammals-water-sea-64219.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Dolphin">
+                </div>
+
+                <!-- === KATEGORI: BUAH-BUAHAN (FRUITS) === -->
+                <div class="card item-card fruit" onclick="playAudio('Apple', 'Apel')">
+                    <h2>Apple</h2>
+                    <p>Apel</p>
+                    <img src="https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Apple">
+                </div>
+                <div class="card item-card fruit" onclick="playAudio('Banana', 'Pisang')">
+                    <h2>Banana</h2>
+                    <p>Pisang</p>
+                    <img src="https://images.pexels.com/photos/2872755/pexels-photo-2872755.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Banana">
+                </div>
+                <div class="card item-card fruit" onclick="playAudio('Mango', 'Mangga')">
+                    <h2>Mango</h2>
+                    <p>Mangga</p>
+                    <img src="https://images.pexels.com/photos/918643/pexels-photo-918643.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Mango">
+                </div>
+                <div class="card item-card fruit" onclick="playAudio('Watermelon', 'Semangka')">
+                    <h2>Watermelon</h2>
+                    <p>Semangka</p>
+                    <img src="https://images.pexels.com/photos/1313267/pexels-photo-1313267.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Watermelon">
+                </div>
+                <div class="card item-card fruit" onclick="playAudio('Melon', 'Melon')">
+                    <h2>Melon</h2>
+                    <p>Melon</p>
+                    <img src="https://images.pexels.com/photos/2894205/pexels-photo-2894205.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Melon">
+                </div>
+                <div class="card item-card fruit" onclick="playAudio('Grape', 'Anggur')">
+                    <h2>Grape</h2>
+                    <p>Anggur</p>
+                    <img src="https://images.pexels.com/photos/708777/pexels-photo-708777.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Grape">
+                </div>
+                <div class="card item-card fruit" onclick="playAudio('Orange', 'Jeruk')">
+                    <h2>Orange</h2>
+                    <p>Jeruk</p>
+                    <img src="https://images.pexels.com/photos/161559/background-bitter-breakfast-bright-161559.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Orange">
+                </div>
+
+                <!-- === KATEGORI: SAYURAN (VEGETABLES) === -->
+                <div class="card item-card vegetable" onclick="playAudio('Spinach', 'Bayam')">
+                    <h2>Spinach</h2>
+                    <p>Bayam</p>
+                    <img src="https://images.pexels.com/photos/2325843/pexels-photo-2325843.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Spinach">
+                </div>
+                <div class="card item-card vegetable" onclick="playAudio('Water Spinach', 'Kangkung')">
+                    <h2>Water Spinach</h2>
+                    <p>Kangkung</p>
+                    <img src="https://images.pexels.com/photos/533360/pexels-photo-533360.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Water Spinach">
+                </div>
+                <div class="card item-card vegetable" onclick="playAudio('Lettuce', 'Selada')">
+                    <h2>Lettuce</h2>
+                    <p>Selada</p>
+                    <img src="https://images.pexels.com/photos/1199562/pexels-photo-1199562.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Lettuce">
+                </div>
+                <div class="card item-card vegetable" onclick="playAudio('Broccoli', 'Brokoli')">
+                    <h2>Broccoli</h2>
+                    <p>Brokoli</p>
+                    <img src="https://images.pexels.com/photos/47347/broccoli-vegetable-food-healthy-47347.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Broccoli">
+                </div>
+                <div class="card item-card vegetable" onclick="playAudio('Mustard Greens', 'Sawi')">
+                    <h2>Mustard Greens</h2>
+                    <p>Sawi</p>
+                    <img src="https://images.pexels.com/photos/1352199/pexels-photo-1352199.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Mustard Greens">
+                </div>
+            </div>
+
+            <div>
+                <div id="info-box">👆 Klik salah satu gambar untuk mendengar suaranya! 🎉</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let voices = [];
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        // Fungsi Membuka Kategori yang Dipilih
+        function openCategory(categoryName, titleText) {
+            // Sembunyikan Halaman Menu Utama
+            document.getElementById('home-view').style.display = 'none';
+            
+            // Tampilkan Halaman Belajar
+            document.getElementById('learning-view').style.display = 'block';
+            document.getElementById('page-subtitle').innerText = `Kategori: ${titleText} — Klik gambar untuk mendengar suaranya!`;
+
+            // Sembunyikan semua kartu item terlebih dahulu
+            const allCards = document.querySelectorAll('.item-card');
+            allCards.forEach(card => card.style.display = 'none');
+
+            // Tampilkan hanya kartu sesuai kategori yang diklik
+            const selectedCards = document.querySelectorAll('.' + categoryName);
+            selectedCards.forEach(card => card.style.display = 'block');
+
+            // Reset kotak info
+            document.getElementById('info-box').innerText = '👆 Klik salah satu gambar untuk mendengar suaranya! 🎉';
+        }
+
+        // Fungsi Kembali ke Halaman Menu Kategori Awal
+        function goHome() {
+            window.speechSynthesis.cancel();
+            document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('home-view').style.display = 'flex';
+            document.getElementById('page-subtitle').innerText = 'Pilih kategori belajar yang kamu suka di bawah ini!';
+        }
+
+        // Fungsi Audio Suara Ceria
+        function playAudio(englishWord, indoWord) {
+            window.speechSynthesis.cancel(); 
+
+            const speech = new SpeechSynthesisUtterance(englishWord);
+            speech.lang = 'en-US'; 
+            speech.rate = 0.95;    
+            speech.pitch = 1.6;    
+
+            const femaleVoice = voices.find(v => v.lang.includes('en') && (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Google US English') || v.name.includes('Samantha') || v.name.includes('Victoria')));
+            if (femaleVoice) {
+                speech.voice = femaleVoice;
+            }
+
+            window.speechSynthesis.speak(speech);
+            document.getElementById('info-box').innerText = `🔊 Yuk Belajar: ${englishWord} (${indoWord})! 🎉`;
+        }
+    </script>
+
+</body>
+</html>
