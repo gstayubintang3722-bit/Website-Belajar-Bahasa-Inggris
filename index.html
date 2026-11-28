@@ -515,6 +515,7 @@
         function toggleKidsMusic() {
             isMusicEnabled = !isMusicEnabled;
             const btn = document.getElementById('music-toggle');
+            <audio id="kids-music-audio" src="lagu-kids.mp3" loop preload="auto"></audio>
             if (isMusicEnabled) {
                 btn.innerText = '🎵 Lagu Kids: ON';
                 if (isOnHomePage) startKidsMusic();
