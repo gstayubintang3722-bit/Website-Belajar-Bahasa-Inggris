@@ -4,12 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Belajar Bahasa Inggris is Fun - Multimedia</title>
+    <!-- Handwritten Font dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
         }
         body {
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-family: 'Patrick Hand', cursive, sans-serif;
             margin: 0;
             padding: 30px 20px;
             min-height: 100vh;
@@ -78,25 +82,51 @@
             100% { left: 110%; transform: scaleX(-1) translateY(0); }
         }
 
+        /* --- TOMBOL MUSIK DI POJOK KIRI ATAS --- */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background-color: #ffca28;
+            color: #4e342e;
+            border: 3px solid #fff;
+            padding: 8px 18px;
+            font-size: 1.25rem;
+            font-family: 'Patrick Hand', cursive, sans-serif;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .music-btn:hover {
+            transform: scale(1.07);
+            background-color: #ffb300;
+        }
+
         /* --- KONTEN UTAMA --- */
         .main-content {
             position: relative;
             z-index: 1;
         }
         h1 {
+            font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
             color: #ff6f00;
-            font-size: 2.8rem;
+            font-size: 3.1rem;
             text-shadow: 3px 3px #fff, -1px -1px #fff;
             margin-bottom: 5px;
+            letter-spacing: 1px;
         }
         p.subtitle {
-            font-size: 1.2rem;
+            font-size: 1.45rem;
             color: #004d40;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             display: inline-block;
-            padding: 8px 22px;
-            border-radius: 20px;
+            padding: 8px 25px;
+            border-radius: 25px;
             margin-bottom: 35px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
         /* --- HALAMAN 1: KARTU MENU KATEGORI BESAR --- */
@@ -129,14 +159,15 @@
             display: block;
         }
         .category-card h2 {
+            font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
             margin: 10px 0 5px 0;
             color: #e65100;
-            font-size: 1.8rem;
+            font-size: 2rem;
         }
         .category-card p {
             margin: 0;
             color: #555;
-            font-size: 1.1rem;
+            font-size: 1.35rem;
         }
 
         /* --- TOMBOL KEMBALI --- */
@@ -144,9 +175,9 @@
             background-color: #ff7043;
             color: white;
             border: 3px solid #fff;
-            padding: 10px 25px;
-            font-size: 1.1rem;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            padding: 10px 26px;
+            font-size: 1.35rem;
+            font-family: 'Patrick Hand', cursive, sans-serif;
             font-weight: bold;
             border-radius: 30px;
             cursor: pointer;
@@ -172,7 +203,7 @@
             background: rgba(255, 255, 255, 0.95);
             border-radius: 25px;
             padding: 18px;
-            width: 190px;
+            width: 195px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.18);
             cursor: pointer;
             transition: transform 0.3s ease, background-color 0.3s ease;
@@ -184,6 +215,9 @@
             background-color: #fffde7;
             border-color: #ffca28;
         }
+        .card:active {
+            transform: scale(0.95);
+        }
         .card img {
             width: 145px;
             height: 145px;
@@ -193,23 +227,24 @@
             background-color: #f5f5f5;
         }
         .card h2 {
+            font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
             margin: 5px 0 0 0;
             color: #333;
-            font-size: 1.4rem;
+            font-size: 1.55rem;
         }
         .card p {
             margin: 0;
-            color: #757575;
-            font-size: 1rem;
+            color: #616161;
+            font-size: 1.25rem;
         }
         #info-box {
             margin-top: 25px;
-            font-size: 1.4rem;
+            font-size: 1.55rem;
             color: #d81b60;
             font-weight: bold;
             background: white;
             display: inline-block;
-            padding: 12px 28px;
+            padding: 12px 30px;
             border-radius: 50px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             border: 3px solid #f48fb1;
@@ -217,6 +252,9 @@
     </style>
 </head>
 <body>
+
+    <!-- TOMBOL KONTROL LAGU ANAK-ANAK -->
+    <button id="music-toggle" class="music-btn" onclick="toggleKidsMusic()">🎵 Lagu Kids: ON</button>
 
     <!-- BACKGROUND PEMANDANGAN -->
     <div class="scenery">
@@ -281,20 +319,20 @@
                     <p>Kapibara</p>
                     <img src="kapibara.jpg" alt="Capybara">
                 </div>
-                <div class="card item-card animal" onclick="playAudio('bear', 'beruang')">
-                    <h2>bear</h2>
-                    <p>beruang</p>
-                    <img src="beruang.jpg" alt="bear">
+                <div class="card item-card animal" onclick="playAudio('Bear', 'Beruang')">
+                    <h2>Bear</h2>
+                    <p>Beruang</p>
+                    <img src="beruang.jpg" alt="Bear">
                 </div>
-                <div class="card item-card animal" onclick="playAudio('elephant', 'gajah')">
-                    <h2>elephant</h2>
-                    <p>gajah</p>
-                    <img src="gajah.jpg" alt="elephant">
+                <div class="card item-card animal" onclick="playAudio('Elephant', 'Gajah')">
+                    <h2>Elephant</h2>
+                    <p>Gajah</p>
+                    <img src="gajah.jpg" alt="Elephant">
                 </div>
-                <div class="card item-card animal" onclick="playAudio('monkey', 'monyet')">
-                    <h2>monkey</h2>
-                    <p>monyet</p>
-                    <img src="monyet.jpg" alt="monkey">
+                <div class="card item-card animal" onclick="playAudio('Monkey', 'Monyet')">
+                    <h2>Monkey</h2>
+                    <p>Monyet</p>
+                    <img src="monyet.jpg" alt="Monkey">
                 </div>
                 <div class="card item-card animal" onclick="playAudio('Dog', 'Anjing')">
                     <h2>Dog</h2>
@@ -379,6 +417,120 @@
     </div>
 
     <script>
+        /* === 1. LAGU LATAR KIDS UNTUK HALAMAN MENU KATEGORI (WEB AUDIO API) === */
+        let audioCtx = null;
+        let musicInterval = null;
+        let isMusicEnabled = true;
+        let isOnHomePage = true;
+        let noteIndex = 0;
+
+        const kidsMelody = [
+            { freq: 523.25, dur: 0.42 }, // C5
+            { freq: 523.25, dur: 0.42 }, // C5
+            { freq: 783.99, dur: 0.42 }, // G5
+            { freq: 783.99, dur: 0.42 }, // G5
+            { freq: 880.00, dur: 0.42 }, // A5
+            { freq: 880.00, dur: 0.42 }, // A5
+            { freq: 783.99, dur: 0.80 }, // G5
+            { freq: 698.46, dur: 0.42 }, // F5
+            { freq: 698.46, dur: 0.42 }, // F5
+            { freq: 659.25, dur: 0.42 }, // E5
+            { freq: 659.25, dur: 0.42 }, // E5
+            { freq: 587.33, dur: 0.42 }, // D5
+            { freq: 587.33, dur: 0.42 }, // D5
+            { freq: 523.25, dur: 0.80 }  // C5
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSingleNote(freq, duration) {
+            ensureAudioContext();
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // Efek suara gelembung/pop ("bloop") saat memencet kartu
+        function playBubbleSound() {
+            ensureAudioContext();
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(760, now + 0.13);
+
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.14);
+        }
+
+        function startKidsMusic() {
+            if (!isMusicEnabled || !isOnHomePage || musicInterval) return;
+
+            musicInterval = setInterval(() => {
+                if (!isMusicEnabled || !isOnHomePage) {
+                    stopKidsMusic();
+                    return;
+                }
+                const note = kidsMelody[noteIndex];
+                playSingleNote(note.freq, note.dur);
+                noteIndex = (noteIndex + 1) % kidsMelody.length;
+            }, 480);
+        }
+
+        function stopKidsMusic() {
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+        }
+
+        function toggleKidsMusic() {
+            isMusicEnabled = !isMusicEnabled;
+            const btn = document.getElementById('music-toggle');
+            if (isMusicEnabled) {
+                btn.innerText = '🎵 Lagu Kids: ON';
+                if (isOnHomePage) startKidsMusic();
+            } else {
+                btn.innerText = '🔇 Lagu Kids: OFF';
+                stopKidsMusic();
+            }
+        }
+
+        document.addEventListener('click', function initAudioOnFirstClick() {
+            if (isMusicEnabled && isOnHomePage && !musicInterval) {
+                startKidsMusic();
+            }
+        }, { once: false });
+
+        /* === 2. PENGATURAN SUARA PELAFALAN KOSAKATA (WEB SPEECH API) === */
         let voices = [];
         function loadVoices() {
             voices = window.speechSynthesis.getVoices();
@@ -388,48 +540,57 @@
 
         // Fungsi Membuka Kategori yang Dipilih
         function openCategory(categoryName, titleText) {
-            // Sembunyikan Halaman Menu Utama
+            playBubbleSound();
+            isOnHomePage = false;
+            stopKidsMusic();
+
             document.getElementById('home-view').style.display = 'none';
-            
-            // Tampilkan Halaman Belajar
             document.getElementById('learning-view').style.display = 'block';
             document.getElementById('page-subtitle').innerText = `Kategori: ${titleText} — Klik gambar untuk mendengar suaranya!`;
 
-            // Sembunyikan semua kartu item terlebih dahulu
             const allCards = document.querySelectorAll('.item-card');
             allCards.forEach(card => card.style.display = 'none');
 
-            // Tampilkan hanya kartu sesuai kategori yang diklik
             const selectedCards = document.querySelectorAll('.' + categoryName);
             selectedCards.forEach(card => card.style.display = 'block');
 
-            // Reset kotak info
             document.getElementById('info-box').innerText = '👆 Klik salah satu gambar untuk mendengar suaranya! 🎉';
         }
 
         // Fungsi Kembali ke Halaman Menu Kategori Awal
         function goHome() {
+            playBubbleSound();
             window.speechSynthesis.cancel();
+            isOnHomePage = true;
+
             document.getElementById('learning-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'flex';
             document.getElementById('page-subtitle').innerText = 'Pilih kategori belajar yang kamu suka di bawah ini!';
+
+            if (isMusicEnabled) {
+                startKidsMusic();
+            }
         }
 
-        // Fungsi Audio Suara Ceria
+        // Fungsi Audio Suara Ceria + Efek Bubble
         function playAudio(englishWord, indoWord) {
-            window.speechSynthesis.cancel(); 
+            playBubbleSound();
+            window.speechSynthesis.cancel();
 
-            const speech = new SpeechSynthesisUtterance(englishWord);
-            speech.lang = 'en-US'; 
-            speech.rate = 0.95;    
-            speech.pitch = 1.6;    
+            setTimeout(() => {
+                const speech = new SpeechSynthesisUtterance(englishWord);
+                speech.lang = 'en-US';
+                speech.rate = 0.95;
+                speech.pitch = 1.6;
 
-            const femaleVoice = voices.find(v => v.lang.includes('en') && (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Google US English') || v.name.includes('Samantha') || v.name.includes('Victoria')));
-            if (femaleVoice) {
-                speech.voice = femaleVoice;
-            }
+                const femaleVoice = voices.find(v => v.lang.includes('en') && (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Google US English') || v.name.includes('Samantha') || v.name.includes('Victoria')));
+                if (femaleVoice) {
+                    speech.voice = femaleVoice;
+                }
 
-            window.speechSynthesis.speak(speech);
+                window.speechSynthesis.speak(speech);
+            }, 110);
+
             document.getElementById('info-box').innerText = `🔊 Yuk Belajar: ${englishWord} (${indoWord})! 🎉`;
         }
     </script>
