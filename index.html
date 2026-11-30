@@ -120,26 +120,26 @@
             100% { left: 112%; transform: scaleX(-1) translateY(0); }
         }
 
-        /* --- TOMBOL MUSIK DI POJOK KIRI ATAS --- */
+        /* --- TOMBOL MUSIK DI POJOK KIRI ATAS (UKURAN KECIL) --- */
         .music-btn {
             position: fixed;
-            top: 20px;
-            left: 20px;
+            top: 14px;
+            left: 14px;
             z-index: 10;
             background-color: #ffca28;
             color: #4e342e;
-            border: 3px solid #fff;
-            padding: 8px 18px;
-            font-size: 1.25rem;
+            border: 2px solid #fff;
+            padding: 5px 12px;
+            font-size: 0.95rem;
             font-family: 'Patrick Hand', cursive, sans-serif;
             font-weight: bold;
-            border-radius: 30px;
+            border-radius: 20px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.18);
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
         .music-btn:hover {
-            transform: scale(1.07);
+            transform: scale(1.06);
             background-color: #ffb300;
         }
 
@@ -575,7 +575,7 @@
     </div>
 
     <script>
-        /* === 1. LAGU LATAR KIDS UNTUK HALAMAN MENU KATEGORI (FILE AUDIO SENDIRI) === */
+        /* === 1. LAGU LATAR KIDS UNTUK SEMUA HALAMAN (FILE AUDIO SENDIRI) === */
         const YOUTUBE_VIDEOS = {
             animals: {
                 url: "https://www.youtube.com/embed/IyUd0U-WO3U?rel=0",
@@ -594,9 +594,8 @@
         let audioCtx = null;
         const kidsAudio = document.getElementById('kids-music-audio');
         const ytIframe = document.getElementById('kids-youtube-iframe');
-        kidsAudio.volume = 0.35;
+        kidsAudio.volume = 0.28;
         let isMusicEnabled = true;
-        let isOnHomePage = true;
         let currentVideoKey = 'animals';
 
         function ensureAudioContext() {
@@ -630,7 +629,7 @@
         }
 
         function startKidsMusic() {
-            if (!isMusicEnabled || !isOnHomePage) return;
+            if (!isMusicEnabled) return;
             kidsAudio.play().catch(() => {});
         }
 
@@ -647,7 +646,6 @@
 
         function selectVideo(videoKey) {
             playBubbleSound();
-            stopKidsMusic();
             currentVideoKey = videoKey;
             const selected = YOUTUBE_VIDEOS[videoKey] || YOUTUBE_VIDEOS.animals;
 
@@ -666,7 +664,7 @@
             const btn = document.getElementById('music-toggle');
             if (isMusicEnabled) {
                 btn.innerText = '🎵 Lagu Kids: ON';
-                if (isOnHomePage) startKidsMusic();
+                startKidsMusic();
             } else {
                 btn.innerText = '🔇 Lagu Kids: OFF';
                 stopKidsMusic();
@@ -674,7 +672,7 @@
         }
 
         document.addEventListener('click', function initAudioOnFirstClick() {
-            if (isMusicEnabled && isOnHomePage && kidsAudio.paused) {
+            if (isMusicEnabled && kidsAudio.paused) {
                 startKidsMusic();
             }
         }, { once: false });
@@ -689,8 +687,6 @@
 
         function openCategory(categoryName, titleText) {
             playBubbleSound();
-            isOnHomePage = false;
-            stopKidsMusic();
             stopYouTubeVideo();
 
             document.getElementById('home-view').style.display = 'none';
@@ -705,12 +701,11 @@
             selectedCards.forEach(card => card.style.display = 'block');
 
             document.getElementById('info-box').innerText = '👆 Klik salah satu gambar untuk mendengar suaranya! 🎉';
+            if (isMusicEnabled && kidsAudio.paused) startKidsMusic();
         }
 
         function openVideoSection() {
             playBubbleSound();
-            isOnHomePage = false;
-            stopKidsMusic();
             window.speechSynthesis.cancel();
 
             document.getElementById('home-view').style.display = 'none';
@@ -726,20 +721,20 @@
             if (ytIframe) {
                 ytIframe.src = selected.url;
             }
+            if (isMusicEnabled && kidsAudio.paused) startKidsMusic();
         }
 
         function goHome() {
             playBubbleSound();
             window.speechSynthesis.cancel();
             stopYouTubeVideo();
-            isOnHomePage = true;
 
             document.getElementById('learning-view').style.display = 'none';
             document.getElementById('video-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'flex';
             document.getElementById('page-subtitle').innerText = 'Pilih kategori belajar yang kamu suka di bawah ini!';
 
-            if (isMusicEnabled) {
+            if (isMusicEnabled && kidsAudio.paused) {
                 startKidsMusic();
             }
         }
