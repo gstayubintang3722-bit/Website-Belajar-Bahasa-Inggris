@@ -129,20 +129,20 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
-        /* --- HALAMAN 1: KARTU MENU KATEGORI BESAR --- */
+        /* --- HALAMAN 1: KARTU MENU KATEGORI --- */
         .category-grid {
             display: flex;
             justify-content: center;
-            gap: 30px;
+            gap: 25px;
             flex-wrap: wrap;
-            max-width: 1000px;
+            max-width: 1150px;
             margin: 20px auto;
         }
         .category-card {
             background: rgba(255, 255, 255, 0.95);
             border-radius: 30px;
-            padding: 30px 25px;
-            width: 260px;
+            padding: 28px 22px;
+            width: 240px;
             box-shadow: 0 12px 25px rgba(0,0,0,0.2);
             cursor: pointer;
             transition: transform 0.3s ease, background-color 0.3s ease;
@@ -154,7 +154,7 @@
             border-color: #ff6f00;
         }
         .category-icon {
-            font-size: 5rem;
+            font-size: 4.6rem;
             margin-bottom: 10px;
             display: block;
         }
@@ -162,12 +162,12 @@
             font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
             margin: 10px 0 5px 0;
             color: #e65100;
-            font-size: 2rem;
+            font-size: 1.9rem;
         }
         .category-card p {
             margin: 0;
             color: #555;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
         }
 
         /* --- TOMBOL KEMBALI --- */
@@ -237,6 +237,41 @@
             color: #616161;
             font-size: 1.25rem;
         }
+
+        /* --- HALAMAN VIDEO EDUKASI --- */
+        .video-wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+            padding: 22px;
+            border: 4px solid #ffb74d;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        .video-wrapper h2 {
+            font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
+            color: #e65100;
+            font-size: 1.8rem;
+            margin: 0 0 14px 0;
+        }
+        .video-frame-box {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background-color: #000;
+        }
+        .video-frame-box iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         #info-box {
             margin-top: 25px;
             font-size: 1.55rem;
@@ -273,7 +308,7 @@
         <h1>🌟 Belajar Bahasa Inggris Fun! 🌟</h1>
         <p class="subtitle" id="page-subtitle">Pilih kategori belajar yang kamu suka di bawah ini!</p>
 
-        <!-- HALAMAN 1: MENU UTAMA (HANYA 3 KATEGORI) -->
+        <!-- HALAMAN 1: MENU UTAMA -->
         <div id="home-view" class="category-grid">
             <div class="category-card" onclick="openCategory('animal', 'Hewan (Animals)')">
                 <span class="category-icon">🦁</span>
@@ -291,6 +326,12 @@
                 <span class="category-icon">🥦</span>
                 <h2>Vegetables</h2>
                 <p>Belajar Nama Sayur</p>
+            </div>
+
+            <div class="category-card" onclick="openVideoSection()">
+                <span class="category-icon">🎬</span>
+                <h2>Videos</h2>
+                <p>Tonton Video Edukasi</p>
             </div>
         </div>
 
@@ -415,13 +456,33 @@
                 <div id="info-box">👆 Klik salah satu gambar untuk mendengar suaranya! 🎉</div>
             </div>
         </div>
+
+        <!-- HALAMAN 3: VIDEO PEMBELAJARAN YOUTUBE (TERSEMBUNYI DI AWAL) -->
+        <div id="video-view" style="display: none;">
+            <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Menu Kategori</button>
+
+            <div class="video-wrapper">
+                <h2>🎥 Belajar Bahasa Inggris Mengenal Hewan bersama Diva</h2>
+                <div class="video-frame-box">
+                    <iframe
+                        id="kids-youtube-iframe"
+                        src=""
+                        title="Belajar Bahasa Inggris Mengenal Hewan bersama Diva"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
         /* === 1. LAGU LATAR KIDS UNTUK HALAMAN MENU KATEGORI (FILE AUDIO SENDIRI) === */
+        const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/IyUd0U-WO3U?rel=0";
         let audioCtx = null;
         const kidsAudio = document.getElementById('kids-music-audio');
-        kidsAudio.volume = 0.35; // Atur volume latar (0.0 - 1.0) agar nyaman
+        const ytIframe = document.getElementById('kids-youtube-iframe');
+        kidsAudio.volume = 0.35;
         let isMusicEnabled = true;
         let isOnHomePage = true;
 
@@ -434,7 +495,6 @@
             }
         }
 
-        // Efek suara gelembung/pop ("bloop") saat memencet kartu
         function playBubbleSound() {
             ensureAudioContext();
 
@@ -458,14 +518,18 @@
 
         function startKidsMusic() {
             if (!isMusicEnabled || !isOnHomePage) return;
-            kidsAudio.play().catch(() => {
-                // Menunggu interaksi klik pertama pengguna jika diblokir autoplay browser
-            });
+            kidsAudio.play().catch(() => {});
         }
 
         function stopKidsMusic() {
             kidsAudio.pause();
             kidsAudio.currentTime = 0;
+        }
+
+        function stopYouTubeVideo() {
+            if (ytIframe) {
+                ytIframe.src = "";
+            }
         }
 
         function toggleKidsMusic() {
@@ -494,13 +558,14 @@
         window.speechSynthesis.onvoiceschanged = loadVoices;
         loadVoices();
 
-        // Fungsi Membuka Kategori yang Dipilih
         function openCategory(categoryName, titleText) {
             playBubbleSound();
             isOnHomePage = false;
             stopKidsMusic();
+            stopYouTubeVideo();
 
             document.getElementById('home-view').style.display = 'none';
+            document.getElementById('video-view').style.display = 'none';
             document.getElementById('learning-view').style.display = 'block';
             document.getElementById('page-subtitle').innerText = `Kategori: ${titleText} — Klik gambar untuk mendengar suaranya!`;
 
@@ -513,13 +578,30 @@
             document.getElementById('info-box').innerText = '👆 Klik salah satu gambar untuk mendengar suaranya! 🎉';
         }
 
-        // Fungsi Kembali ke Halaman Menu Kategori Awal
+        function openVideoSection() {
+            playBubbleSound();
+            isOnHomePage = false;
+            stopKidsMusic();
+            window.speechSynthesis.cancel();
+
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('video-view').style.display = 'block';
+            document.getElementById('page-subtitle').innerText = 'Tonton video edukasi dan kenali kosakata bahasa Inggrisnya!';
+
+            if (ytIframe && ytIframe.src !== YOUTUBE_EMBED_URL) {
+                ytIframe.src = YOUTUBE_EMBED_URL;
+            }
+        }
+
         function goHome() {
             playBubbleSound();
             window.speechSynthesis.cancel();
+            stopYouTubeVideo();
             isOnHomePage = true;
 
             document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('video-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'flex';
             document.getElementById('page-subtitle').innerText = 'Pilih kategori belajar yang kamu suka di bawah ini!';
 
@@ -528,7 +610,6 @@
             }
         }
 
-        // Fungsi Audio Suara Ceria + Efek Bubble
         function playAudio(englishWord, indoWord) {
             playBubbleSound();
             window.speechSynthesis.cancel();
