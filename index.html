@@ -23,7 +23,7 @@
             background: linear-gradient(to bottom, #81d4fa 0%, #e1f5fe 65%, #8bc34a 65%, #558b2f 100%);
         }
 
-        /* --- ELEMEN BACKGROUND PEMANDANGAN BERGERAK --- */
+        /* --- ELEMEN BACKGROUND PEMANDANGAN BERGERAK (UKURAN BESAR) --- */
         .scenery {
             position: fixed;
             top: 0;
@@ -36,88 +36,88 @@
         }
         .sun {
             position: absolute;
-            top: 28px;
-            right: 50px;
-            font-size: 4.5rem;
+            top: 24px;
+            right: 45px;
+            font-size: 5.5rem;
             animation: spinSlow 20s linear infinite;
         }
         .cloud {
             position: absolute;
-            font-size: 4rem;
-            opacity: 0.85;
+            font-size: 5rem;
+            opacity: 0.88;
             animation: moveCloud 35s linear infinite;
         }
-        .cloud-1 { top: 38px; left: -120px; animation-duration: 30s; }
-        .cloud-2 { top: 105px; left: -160px; font-size: 3rem; animation-duration: 45s; animation-delay: 5s; }
-        .cloud-3 { top: 65px; left: -180px; font-size: 3.4rem; animation-duration: 52s; animation-delay: 14s; }
+        .cloud-1 { top: 34px; left: -160px; animation-duration: 30s; }
+        .cloud-2 { top: 105px; left: -200px; font-size: 4rem; animation-duration: 45s; animation-delay: 5s; }
+        .cloud-3 { top: 62px; left: -220px; font-size: 4.5rem; animation-duration: 52s; animation-delay: 14s; }
 
         /* Tumbuhan & Bunga di Area Rumput */
         .plant {
             position: absolute;
             transform-origin: bottom center;
-            animation: swayGentle 4.5s ease-in-out infinite;
-            opacity: 0.94;
+            animation: swayGentle 4s ease-in-out infinite;
+            opacity: 0.96;
         }
-        .tree-left { bottom: 28%; left: 3%; font-size: 5.2rem; animation-duration: 6s; }
-        .tree-right { bottom: 27%; right: 4%; font-size: 5.5rem; animation-duration: 6.8s; animation-delay: 1.2s; }
-        .pine-mid-left { bottom: 29%; left: 22%; font-size: 4.2rem; animation-duration: 5.5s; animation-delay: 0.7s; }
-        .pine-mid-right { bottom: 29%; right: 23%; font-size: 4.4rem; animation-duration: 6.2s; animation-delay: 2s; }
+        .tree-left { bottom: 26%; left: 2%; font-size: 7rem; animation-duration: 5.5s; }
+        .tree-right { bottom: 25%; right: 2%; font-size: 7.2rem; animation-duration: 6.2s; animation-delay: 1.2s; }
+        .pine-mid-left { bottom: 28%; left: 19%; font-size: 5.8rem; animation-duration: 5s; animation-delay: 0.7s; }
+        .pine-mid-right { bottom: 28%; right: 19%; font-size: 6rem; animation-duration: 5.8s; animation-delay: 2s; }
 
-        .herb-1 { bottom: 16%; left: 11%; font-size: 2.6rem; animation-duration: 4s; }
-        .herb-2 { bottom: 10%; left: 36%; font-size: 2.4rem; animation-duration: 4.6s; animation-delay: 1s; }
-        .herb-3 { bottom: 17%; right: 14%; font-size: 2.7rem; animation-duration: 4.2s; animation-delay: 1.8s; }
-        .sprout-1 { bottom: 6%; left: 26%; font-size: 2.2rem; animation-duration: 3.8s; animation-delay: 0.4s; }
-        .sprout-2 { bottom: 8%; right: 32%; font-size: 2.3rem; animation-duration: 4.4s; animation-delay: 1.5s; }
+        .herb-1 { bottom: 15%; left: 10%; font-size: 3.6rem; animation-duration: 3.8s; }
+        .herb-2 { bottom: 9%; left: 35%; font-size: 3.4rem; animation-duration: 4.4s; animation-delay: 1s; }
+        .herb-3 { bottom: 16%; right: 12%; font-size: 3.7rem; animation-duration: 4s; animation-delay: 1.8s; }
+        .sprout-1 { bottom: 5%; left: 25%; font-size: 3.2rem; animation-duration: 3.6s; animation-delay: 0.4s; }
+        .sprout-2 { bottom: 7%; right: 31%; font-size: 3.3rem; animation-duration: 4.2s; animation-delay: 1.5s; }
 
-        .flower-1 { bottom: 12%; left: 6%; font-size: 2.3rem; animation-duration: 3.6s; }
-        .flower-2 { bottom: 5%; left: 17%; font-size: 2.1rem; animation-duration: 4.1s; animation-delay: 0.9s; }
-        .flower-3 { bottom: 14%; left: 48%; font-size: 2.2rem; animation-duration: 3.9s; animation-delay: 2.1s; }
-        .flower-4 { bottom: 7%; right: 20%; font-size: 2.3rem; animation-duration: 4.3s; animation-delay: 0.5s; }
-        .flower-5 { bottom: 13%; right: 7%; font-size: 2.4rem; animation-duration: 3.7s; animation-delay: 1.4s; }
+        .flower-1 { bottom: 11%; left: 5%; font-size: 3.4rem; animation-duration: 3.4s; }
+        .flower-2 { bottom: 4%; left: 16%; font-size: 3.2rem; animation-duration: 3.9s; animation-delay: 0.9s; }
+        .flower-3 { bottom: 13%; left: 48%; font-size: 3.3rem; animation-duration: 3.7s; animation-delay: 2.1s; }
+        .flower-4 { bottom: 6%; right: 19%; font-size: 3.4rem; animation-duration: 4.1s; animation-delay: 0.5s; }
+        .flower-5 { bottom: 12%; right: 6%; font-size: 3.5rem; animation-duration: 3.5s; animation-delay: 1.4s; }
 
         /* Hewan Terbang */
         .flying-animal {
             position: absolute;
-            font-size: 2.5rem;
+            font-size: 3.8rem;
             animation: flyAcross 18s linear infinite;
         }
-        .bird { top: 125px; left: -60px; }
-        .bird-2 { top: 185px; left: -60px; font-size: 2.2rem; animation-duration: 24s; animation-delay: 7s; }
-        .butterfly-bg { top: 245px; left: -60px; animation-duration: 22s; animation-delay: 3s; }
-        .butterfly-2 { top: 310px; left: -60px; font-size: 2.1rem; animation-duration: 26s; animation-delay: 11s; }
-        .bee-bg { top: 280px; left: -60px; font-size: 1.9rem; animation-duration: 16s; animation-delay: 5s; }
+        .bird { top: 120px; left: -90px; }
+        .bird-2 { top: 185px; left: -90px; font-size: 3.4rem; animation-duration: 24s; animation-delay: 7s; }
+        .butterfly-bg { top: 245px; left: -90px; font-size: 3.6rem; animation-duration: 22s; animation-delay: 3s; }
+        .butterfly-2 { top: 315px; left: -90px; font-size: 3.3rem; animation-duration: 26s; animation-delay: 11s; }
+        .bee-bg { top: 280px; left: -90px; font-size: 2.9rem; animation-duration: 16s; animation-delay: 5s; }
 
         /* Hewan Berjalan di Darat */
         .walking-animal {
             position: absolute;
-            bottom: 20px;
-            font-size: 3.5rem;
+            bottom: 18px;
+            font-size: 4.8rem;
             animation: walkAcross 25s linear infinite;
         }
-        .rabbit-bg { bottom: 34px; animation-duration: 20s; }
-        .turtle-bg { bottom: 14px; animation-duration: 40s; animation-delay: 4s; }
-        .squirrel-bg { bottom: 52px; font-size: 2.8rem; animation-duration: 22s; animation-delay: 9s; }
-        .hedgehog-bg { bottom: 18px; font-size: 2.6rem; animation-duration: 34s; animation-delay: 14s; }
+        .rabbit-bg { bottom: 32px; font-size: 5rem; animation-duration: 20s; }
+        .turtle-bg { bottom: 12px; font-size: 4.6rem; animation-duration: 40s; animation-delay: 4s; }
+        .squirrel-bg { bottom: 52px; font-size: 4.2rem; animation-duration: 22s; animation-delay: 9s; }
+        .hedgehog-bg { bottom: 16px; font-size: 4rem; animation-duration: 34s; animation-delay: 14s; }
 
         @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes moveCloud { from { left: -180px; } to { left: 112%; } }
+        @keyframes moveCloud { from { left: -220px; } to { left: 115%; } }
         @keyframes swayGentle {
-            0%, 100% { transform: rotate(-3deg); }
-            50% { transform: rotate(4deg); }
+            0%, 100% { transform: rotate(-6deg) scale(1); }
+            50% { transform: rotate(7deg) scale(1.04); }
         }
         @keyframes flyAcross {
-            0% { left: -80px; transform: translateY(0px); }
-            25% { transform: translateY(-20px); }
-            50% { transform: translateY(10px); }
-            75% { transform: translateY(-15px); }
-            100% { left: 112%; transform: translateY(0px); }
+            0% { left: -110px; transform: translateY(0px); }
+            25% { transform: translateY(-28px); }
+            50% { transform: translateY(14px); }
+            75% { transform: translateY(-22px); }
+            100% { left: 115%; transform: translateY(0px); }
         }
         @keyframes walkAcross {
-            0% { left: -80px; transform: scaleX(-1) translateY(0); }
-            25% { transform: scaleX(-1) translateY(-14px); }
+            0% { left: -110px; transform: scaleX(-1) translateY(0); }
+            25% { transform: scaleX(-1) translateY(-22px); }
             50% { transform: scaleX(-1) translateY(0); }
-            75% { transform: scaleX(-1) translateY(-14px); }
-            100% { left: 112%; transform: scaleX(-1) translateY(0); }
+            75% { transform: scaleX(-1) translateY(-22px); }
+            100% { left: 115%; transform: scaleX(-1) translateY(0); }
         }
 
         /* --- TOMBOL MUSIK DI POJOK KIRI ATAS (UKURAN KECIL) --- */
@@ -167,7 +167,50 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
-        /* --- HALAMAN 1: KARTU MENU KATEGORI --- */
+        /* --- HALAMAN START --- */
+        .start-box {
+            max-width: 520px;
+            margin: 25px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 35px;
+            padding: 40px 30px;
+            border: 4px solid #ffb74d;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.2);
+        }
+        .start-mascot {
+            font-size: 5.5rem;
+            display: block;
+            margin-bottom: 12px;
+            animation: bounceMascot 2s ease-in-out infinite;
+        }
+        @keyframes bounceMascot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #ff7043, #ffca28);
+            color: #fff;
+            text-shadow: 1px 2px 3px rgba(0,0,0,0.25);
+            border: 4px solid #fff;
+            padding: 16px 46px;
+            font-size: 2rem;
+            font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            margin-top: 10px;
+        }
+        .start-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+        }
+        .start-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* --- HALAMAN KATEGORI --- */
         .category-grid {
             display: flex;
             justify-content: center;
@@ -398,10 +441,16 @@
     <!-- KONTEN UTAMA -->
     <div class="main-content">
         <h1>🌟 Belajar Bahasa Inggris Fun! 🌟</h1>
-        <p class="subtitle" id="page-subtitle">Pilih kategori belajar yang kamu suka di bawah ini!</p>
+        <p class="subtitle" id="page-subtitle">Ayo mulai petualangan belajar bahasa Inggris yang seru!</p>
 
-        <!-- HALAMAN 1: MENU UTAMA -->
-        <div id="home-view" class="category-grid">
+        <!-- HALAMAN 0: MENU START -->
+        <div id="start-view" class="start-box">
+            <span class="start-mascot">🌈🦁🍎</span>
+            <button class="start-btn" onclick="startApp()">🚀 START</button>
+        </div>
+
+        <!-- HALAMAN 1: MENU KATEGORI (TERSEMBUNYI DI AWAL) -->
+        <div id="home-view" class="category-grid" style="display: none;">
             <div class="category-card" onclick="openCategory('animal', 'Hewan (Animals)')">
                 <span class="category-icon">🦁</span>
                 <h2>Animals</h2>
@@ -644,6 +693,18 @@
             }
         }
 
+        function startApp() {
+            playBubbleSound();
+            document.getElementById('start-view').style.display = 'none';
+            document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('video-view').style.display = 'none';
+            document.getElementById('home-view').style.display = 'flex';
+            document.getElementById('page-subtitle').innerText = 'Pilih kategori belajar yang kamu suka di bawah ini!';
+            if (isMusicEnabled) {
+                startKidsMusic();
+            }
+        }
+
         function selectVideo(videoKey) {
             playBubbleSound();
             currentVideoKey = videoKey;
@@ -689,6 +750,7 @@
             playBubbleSound();
             stopYouTubeVideo();
 
+            document.getElementById('start-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'none';
             document.getElementById('video-view').style.display = 'none';
             document.getElementById('learning-view').style.display = 'block';
@@ -708,6 +770,7 @@
             playBubbleSound();
             window.speechSynthesis.cancel();
 
+            document.getElementById('start-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'none';
             document.getElementById('learning-view').style.display = 'none';
             document.getElementById('video-view').style.display = 'block';
@@ -729,6 +792,7 @@
             window.speechSynthesis.cancel();
             stopYouTubeVideo();
 
+            document.getElementById('start-view').style.display = 'none';
             document.getElementById('learning-view').style.display = 'none';
             document.getElementById('video-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'flex';
