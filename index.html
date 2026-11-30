@@ -36,7 +36,7 @@
         }
         .sun {
             position: absolute;
-            top: 30px;
+            top: 28px;
             right: 50px;
             font-size: 4.5rem;
             animation: spinSlow 20s linear infinite;
@@ -47,39 +47,77 @@
             opacity: 0.85;
             animation: moveCloud 35s linear infinite;
         }
-        .cloud-1 { top: 40px; left: -100px; animation-duration: 30s; }
-        .cloud-2 { top: 110px; left: -150px; font-size: 3rem; animation-duration: 45s; animation-delay: 5s; }
+        .cloud-1 { top: 38px; left: -120px; animation-duration: 30s; }
+        .cloud-2 { top: 105px; left: -160px; font-size: 3rem; animation-duration: 45s; animation-delay: 5s; }
+        .cloud-3 { top: 65px; left: -180px; font-size: 3.4rem; animation-duration: 52s; animation-delay: 14s; }
+
+        /* Tumbuhan & Bunga di Area Rumput */
+        .plant {
+            position: absolute;
+            transform-origin: bottom center;
+            animation: swayGentle 4.5s ease-in-out infinite;
+            opacity: 0.94;
+        }
+        .tree-left { bottom: 28%; left: 3%; font-size: 5.2rem; animation-duration: 6s; }
+        .tree-right { bottom: 27%; right: 4%; font-size: 5.5rem; animation-duration: 6.8s; animation-delay: 1.2s; }
+        .pine-mid-left { bottom: 29%; left: 22%; font-size: 4.2rem; animation-duration: 5.5s; animation-delay: 0.7s; }
+        .pine-mid-right { bottom: 29%; right: 23%; font-size: 4.4rem; animation-duration: 6.2s; animation-delay: 2s; }
+
+        .herb-1 { bottom: 16%; left: 11%; font-size: 2.6rem; animation-duration: 4s; }
+        .herb-2 { bottom: 10%; left: 36%; font-size: 2.4rem; animation-duration: 4.6s; animation-delay: 1s; }
+        .herb-3 { bottom: 17%; right: 14%; font-size: 2.7rem; animation-duration: 4.2s; animation-delay: 1.8s; }
+        .sprout-1 { bottom: 6%; left: 26%; font-size: 2.2rem; animation-duration: 3.8s; animation-delay: 0.4s; }
+        .sprout-2 { bottom: 8%; right: 32%; font-size: 2.3rem; animation-duration: 4.4s; animation-delay: 1.5s; }
+
+        .flower-1 { bottom: 12%; left: 6%; font-size: 2.3rem; animation-duration: 3.6s; }
+        .flower-2 { bottom: 5%; left: 17%; font-size: 2.1rem; animation-duration: 4.1s; animation-delay: 0.9s; }
+        .flower-3 { bottom: 14%; left: 48%; font-size: 2.2rem; animation-duration: 3.9s; animation-delay: 2.1s; }
+        .flower-4 { bottom: 7%; right: 20%; font-size: 2.3rem; animation-duration: 4.3s; animation-delay: 0.5s; }
+        .flower-5 { bottom: 13%; right: 7%; font-size: 2.4rem; animation-duration: 3.7s; animation-delay: 1.4s; }
+
+        /* Hewan Terbang */
         .flying-animal {
             position: absolute;
             font-size: 2.5rem;
             animation: flyAcross 18s linear infinite;
         }
-        .bird { top: 140px; left: -50px; }
-        .butterfly-bg { top: 250px; left: -50px; animation-duration: 22s; animation-delay: 3s; }
+        .bird { top: 125px; left: -60px; }
+        .bird-2 { top: 185px; left: -60px; font-size: 2.2rem; animation-duration: 24s; animation-delay: 7s; }
+        .butterfly-bg { top: 245px; left: -60px; animation-duration: 22s; animation-delay: 3s; }
+        .butterfly-2 { top: 310px; left: -60px; font-size: 2.1rem; animation-duration: 26s; animation-delay: 11s; }
+        .bee-bg { top: 280px; left: -60px; font-size: 1.9rem; animation-duration: 16s; animation-delay: 5s; }
+
+        /* Hewan Berjalan di Darat */
         .walking-animal {
             position: absolute;
             bottom: 20px;
             font-size: 3.5rem;
             animation: walkAcross 25s linear infinite;
         }
-        .rabbit-bg { bottom: 35px; animation-duration: 20s; }
-        .turtle-bg { bottom: 15px; animation-duration: 40s; animation-delay: 4s; }
+        .rabbit-bg { bottom: 34px; animation-duration: 20s; }
+        .turtle-bg { bottom: 14px; animation-duration: 40s; animation-delay: 4s; }
+        .squirrel-bg { bottom: 52px; font-size: 2.8rem; animation-duration: 22s; animation-delay: 9s; }
+        .hedgehog-bg { bottom: 18px; font-size: 2.6rem; animation-duration: 34s; animation-delay: 14s; }
 
         @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes moveCloud { from { left: -150px; } to { left: 110%; } }
+        @keyframes moveCloud { from { left: -180px; } to { left: 112%; } }
+        @keyframes swayGentle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(4deg); }
+        }
         @keyframes flyAcross {
             0% { left: -80px; transform: translateY(0px); }
             25% { transform: translateY(-20px); }
             50% { transform: translateY(10px); }
             75% { transform: translateY(-15px); }
-            100% { left: 110%; transform: translateY(0px); }
+            100% { left: 112%; transform: translateY(0px); }
         }
         @keyframes walkAcross {
             0% { left: -80px; transform: scaleX(-1) translateY(0); }
-            25% { transform: scaleX(-1) translateY(-15px); }
+            25% { transform: scaleX(-1) translateY(-14px); }
             50% { transform: scaleX(-1) translateY(0); }
-            75% { transform: scaleX(-1) translateY(-15px); }
-            100% { left: 110%; transform: scaleX(-1) translateY(0); }
+            75% { transform: scaleX(-1) translateY(-14px); }
+            100% { left: 112%; transform: scaleX(-1) translateY(0); }
         }
 
         /* --- TOMBOL MUSIK DI POJOK KIRI ATAS --- */
@@ -325,10 +363,36 @@
         <div class="sun">☀️</div>
         <div class="cloud cloud-1">☁️</div>
         <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️</div>
+
+        <!-- Pepohonan, Tanaman & Bunga Bergoyang -->
+        <div class="plant tree-left">🌳</div>
+        <div class="plant tree-right">🌳</div>
+        <div class="plant pine-mid-left">🌲</div>
+        <div class="plant pine-mid-right">🌲</div>
+        <div class="plant herb-1">🌿</div>
+        <div class="plant herb-2">🌿</div>
+        <div class="plant herb-3">🌿</div>
+        <div class="plant sprout-1">🌱</div>
+        <div class="plant sprout-2">🌱</div>
+        <div class="plant flower-1">🌷</div>
+        <div class="plant flower-2">🌻</div>
+        <div class="plant flower-3">🌼</div>
+        <div class="plant flower-4">🌷</div>
+        <div class="plant flower-5">🌻</div>
+
+        <!-- Hewan Terbang -->
         <div class="flying-animal bird">🕊️</div>
+        <div class="flying-animal bird-2">🐦</div>
         <div class="flying-animal butterfly-bg">🦋</div>
+        <div class="flying-animal butterfly-2">🦋</div>
+        <div class="flying-animal bee-bg">🐝</div>
+
+        <!-- Hewan Berjalan di Darat -->
         <div class="walking-animal rabbit-bg">🐇</div>
         <div class="walking-animal turtle-bg">🐢</div>
+        <div class="walking-animal squirrel-bg">🐿️</div>
+        <div class="walking-animal hedgehog-bg">🦔</div>
     </div>
 
     <!-- KONTEN UTAMA -->
