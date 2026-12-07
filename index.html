@@ -372,13 +372,14 @@
             border-radius: 20px;
             background-color: #000;
         }
-        .video-frame-box iframe {
+        .video-frame-box video {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: 0;
+            object-fit: contain;
+            background-color: #000;
         }
 
         #info-box {
@@ -598,7 +599,7 @@
             </div>
         </div>
 
-        <!-- HALAMAN 3: VIDEO PEMBELAJARAN YOUTUBE (TERSEMBUNYI DI AWAL) -->
+        <!-- HALAMAN 3: VIDEO EDUKASI LOKAL (TERSEMBUNYI DI AWAL) -->
         <div id="video-view" style="display: none;">
             <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Menu Kategori</button>
 
@@ -609,15 +610,16 @@
                     <button id="tab-vegetables" class="video-tab-btn" onclick="selectVideo('vegetables')">🥦 Video Vegetables</button>
                 </div>
 
-                <h2 id="video-title">🎥 Belajar Bahasa Inggris Mengenal Hewan bersama Diva</h2>
+                <h2 id="video-title">🎥 Belajar Bahasa Inggris Mengenal Hewan</h2>
                 <div class="video-frame-box">
-                    <iframe
-                        id="kids-youtube-iframe"
+                    <video
+                        id="kids-local-video"
                         src=""
-                        title="Video Edukasi Belajar Bahasa Inggris"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
+                        controls
+                        playsinline
+                        preload="metadata">
+                        Browser kamu tidak mendukung pemutaran video HTML5.
+                    </video>
                 </div>
             </div>
         </div>
@@ -642,7 +644,7 @@
 
         let audioCtx = null;
         const kidsAudio = document.getElementById('kids-music-audio');
-        const ytIframe = document.getElementById('kids-youtube-iframe');
+        const localVideo = document.getElementById('kids-local-video');
         kidsAudio.volume = 0.28;
         let isMusicEnabled = true;
         let currentVideoKey = 'animals';
@@ -687,9 +689,10 @@
             kidsAudio.currentTime = 0;
         }
 
-        function stopYouTubeVideo() {
-            if (ytIframe) {
-                ytIframe.src = "";
+        function stopLocalVideo() {
+            if (localVideo) {
+                localVideo.pause();
+                localVideo.currentTime = 0;
             }
         }
 
@@ -708,11 +711,12 @@
         function selectVideo(videoKey) {
             playBubbleSound();
             currentVideoKey = videoKey;
-            const selected = YOUTUBE_VIDEOS[videoKey] || YOUTUBE_VIDEOS.animals;
+            const selected = LOCAL_VIDEOS[videoKey] || LOCAL_VIDEOS.animals;
 
             document.getElementById('video-title').innerText = selected.title;
-            if (ytIframe) {
-                ytIframe.src = selected.url;
+            if (localVideo) {
+                localVideo.src = selected.src;
+                localVideo.load();
             }
 
             document.querySelectorAll('.video-tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -748,7 +752,7 @@
 
         function openCategory(categoryName, titleText) {
             playBubbleSound();
-            stopYouTubeVideo();
+            stopLocalVideo();
 
             document.getElementById('start-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'none';
@@ -776,13 +780,14 @@
             document.getElementById('video-view').style.display = 'block';
             document.getElementById('page-subtitle').innerText = 'Tonton video edukasi dan kenali kosakata bahasa Inggrisnya!';
 
-            const selected = YOUTUBE_VIDEOS[currentVideoKey] || YOUTUBE_VIDEOS.animals;
+            const selected = LOCAL_VIDEOS[currentVideoKey] || LOCAL_VIDEOS.animals;
             document.getElementById('video-title').innerText = selected.title;
             document.querySelectorAll('.video-tab-btn').forEach(btn => btn.classList.remove('active'));
             const activeTab = document.getElementById('tab-' + currentVideoKey);
             if (activeTab) activeTab.classList.add('active');
-            if (ytIframe) {
-                ytIframe.src = selected.url;
+            if (localVideo) {
+                localVideo.src = selected.src;
+                localVideo.load();
             }
             if (isMusicEnabled && kidsAudio.paused) startKidsMusic();
         }
@@ -790,7 +795,7 @@
         function goHome() {
             playBubbleSound();
             window.speechSynthesis.cancel();
-            stopYouTubeVideo();
+            stopLocalVideo();
 
             document.getElementById('start-view').style.display = 'none';
             document.getElementById('learning-view').style.display = 'none';
